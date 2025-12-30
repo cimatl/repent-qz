@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>제6과: 회개(Repentance) 핵심 퀴즈</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap');
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .quiz-container {
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            color: #333;
+            margin: 0;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .question-section {
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background-color: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 1rem;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        .option-btn:hover:not([disabled]) {
+            background-color: #f8f9fa;
+            border-color: #3498db;
+        }
+
+        .option-btn.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .option-btn.wrong {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .footer {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #next-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: none; /* Hidden by default */
+        }
+
+        #next-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .progress {
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        /* Result Screen */
+        .result-container {
+            text-align: center;
+            display: none;
+        }
+
+        .score-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 20px 0;
+        }
+
+        .feedback-text {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        #restart-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        
+        #restart-btn:hover {
+            background-color: #218838;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container" id="quiz">
+        <div class="header">
+            <h1>제6과: 회개 (Repentance)</h1>
+            <p>사이즈모어 & 밀리오레 통합 퀴즈</p>
+        </div>
+
+        <div class="question-section">
+            <div class="question-text" id="question">문제가 여기에 표시됩니다.</div>
+            <div class="options-container" id="options">
+                </div>
+        </div>
+
+        <div class="footer">
+            <span class="progress" id="progress">1 / 5</span>
+            <button id="next-btn" onclick="nextQuestion()">다음 문제</button>
+        </div>
+    </div>
+
+    <div class="quiz-container result-container" id="result">
+        <div class="header">
+            <h1>퀴즈 완료!</h1>
+        </div>
+        <div class="score-display" id="score">0 / 5</div>
+        <p class="feedback-text" id="feedback">수고하셨습니다!</p>
+        <button id="restart-btn" onclick="restartQuiz()">다시 풀기</button>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "1. 본문과 밀리오레의 신학에 따를 때, 성경적 회개(Metanoia)의 가장 정확한 정의는 무엇입니까?",
+                options: [
+                    "A) 자신의 잘못에 대해 감정적으로 깊이 후회하는 것",
+                    "B) 심판에 대한 두려움으로 인해 떠는 것",
+                    "C) 자아 중심성에서 벗어나 하나님과 이웃을 향해 의지를 전향하는 것",
+                    "D) 마음의 변화 없이 환경에 맞춰 행동만 수정하는 것"
+                ],
+                correct: 2 // C
+            },
+            {
+                question: "2. 다음 중 '회개'와 혼동하기 쉽지만, 본질적으로는 회개가 *아닌* 것은 무엇입니까?",
+                options: [
+                    "A) 하나님께 대한 의지적 복귀",
+                    "B) 죄에 대한 거룩한 슬픔 (그 자체)",
+                    "C) 관계적 연대의 회복",
+                    "D) 마음의 갱신 (Metanoia)"
+                ],
+                correct: 1 // B
+            },
+            {
+                question: "3. 로마서 2:4에 근거할 때, 인간을 참된 회개로 인도하는 가장 고귀하고 강력한 동기는 무엇입니까?",
+                options: [
+                    "A) 하나님의 심판에 대한 공포",
+                    "B) 하나님의 인자하심(사랑)과 수용",
+                    "C) 사회적 체면과 평판",
+                    "D) 자신의 도덕적 우월성 증명"
+                ],
+                correct: 1 // B
+            },
+            {
+                question: "4. 삭개오의 이야기와 본문의 관점에서 '배상(Restitution)'의 의미를 가장 잘 확장한 설명은?",
+                options: [
+                    "A) 훔친 물건을 돌려줌으로써 개인적인 마음의 짐만 더는 행위",
+                    "B) 가난한 자와의 연대를 포함하여 공동체의 정의를 회복하는 사회적 실천",
+                    "C) 율법이 정한 최소한의 벌금을 납부하는 행위",
+                    "D) 신학적 지식을 통해 자신의 죄를 합리화하는 과정"
+                ],
+                correct: 1 // B
+            },
+            {
+                question: "5. 루터의 'Simul iustus et peccator(의인인 동시에 죄인)' 개념에 따른 신자의 회개에 대한 설명으로 옳은 것은?",
+                options: [
+                    "A) 회개는 구원받을 때 단 한 번만 필요하다.",
+                    "B) 신자는 이미 의인이 되었으므로 회개할 죄가 없다.",
+                    "C) 회개는 불신자가 교회에 들어올 때만 필요한 절차다.",
+                    "D) 신자는 성화의 과정을 위해 날마다 지속적으로 회개해야 한다."
+                ],
+                correct: 3 // D
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        const questionEl = document.getElementById('question');
+        const optionsEl = document.getElementById('options');
+        const progressEl = document.getElementById('progress');
+        const nextBtn = document.getElementById('next-btn');
+        const quizContainer = document.getElementById('quiz');
+        const resultContainer = document.getElementById('result');
+        const scoreEl = document.getElementById('score');
+        const feedbackEl = document.getElementById('feedback');
+
+        function loadQuiz() {
+            resetState();
+            const currentQuizData = quizData[currentQuestion];
+            questionEl.innerText = currentQuizData.question;
+            progressEl.innerText = `${currentQuestion + 1} / ${quizData.length}`;
+
+            currentQuizData.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.innerText = option;
+                button.classList.add('option-btn');
+                button.addEventListener('click', () => selectAnswer(index));
+                optionsEl.appendChild(button);
+            });
+        }
+
+        function resetState() {
+            nextBtn.style.display = 'none';
+            while (optionsEl.firstChild) {
+                optionsEl.removeChild(optionsEl.firstChild);
+            }
+        }
+
+        function selectAnswer(selectedIndex) {
+            const correctIndex = quizData[currentQuestion].correct;
+            const buttons = optionsEl.children;
+
+            // Disable all buttons
+            for (let btn of buttons) {
+                btn.disabled = true;
+            }
+
+            // Highlight Correct and Wrong
+            if (selectedIndex === correctIndex) {
+                buttons[selectedIndex].classList.add('correct');
+                score++;
+            } else {
+                buttons[selectedIndex].classList.add('wrong');
+                buttons[correctIndex].classList.add('correct');
+            }
+
+            nextBtn.style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuiz();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            quizContainer.style.display = 'none';
+            resultContainer.style.display = 'block';
+            scoreEl.innerText = `${score} / ${quizData.length}`;
+
+            if (score === 5) {
+                feedbackEl.innerText = "완벽합니다! 회개의 신학을 완전히 이해하셨군요.";
+            } else if (score >= 3) {
+                feedbackEl.innerText = "잘하셨습니다! 헷갈리는 부분만 다시 복습해보세요.";
+            } else {
+                feedbackEl.innerText = "다시 한 번 내용을 읽어보시고 도전해보세요!";
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            resultContainer.style.display = 'none';
+            quizContainer.style.display = 'block';
+            loadQuiz();
+        }
+
+        // Initialize
+        loadQuiz();
+
+    </script>
+</body>
+</html>
